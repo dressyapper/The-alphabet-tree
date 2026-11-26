@@ -209,7 +209,7 @@ addLayer("E", {
     doReset(reset) {
         if (layers[reset].row <= this.row) return 
 
-        let keep = ["input"]
+        let keep = ["input", "energizer"]
 
 
         layerDataReset(this.layer, keep)
