@@ -114,6 +114,7 @@ function updateTemp() {
 	}
 
 	tmp.pointGen = getPointGen()
+	player.gameSpeed = getGameSpeed()
 	tmp.backgroundStyle = readData(backgroundStyle)
 
 	tmp.displayThings = []

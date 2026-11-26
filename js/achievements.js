@@ -638,6 +638,26 @@ addLayer("Ach", {
                 }
             }
         },
+        75: {
+            name: "Is that enough generation?",
+            done() {
+                return hasChallenge("G", 22)
+            },
+            tooltip() {
+                let desc = "Unlock Generator F"
+                return desc
+            },
+        },
+        76: {
+            name: "Hearty layer",
+            done() {
+                return hasChallenge("G", 22)
+            },
+            tooltip() {
+                let desc = "Unlock Hydrogen, probably the easiest layer yet"
+                return desc
+            },
+        },
         
     },
     pointeff() {

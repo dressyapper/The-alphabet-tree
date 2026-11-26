@@ -25,10 +25,13 @@ addLayer("F", {
         fakefactoriesconversion: new Decimal(0.1),
 
     }},
+    autoUpgrade() {
+        return hasUpgrade("&", 16)
+    },
     color: "rgb(0, 0, 255)",
     milestonePopups: true,
     update(diff) {
-        let p = player.F.product.add(player.F.generation.times(new Decimal(1).div(player.F.rate).times(50)))
+        let p = player.F.product.add(player.F.generation.times(player.gameSpeed).times(new Decimal(1).div(player.F.rate).times(50)))
         //rate: player.F.generation.times(new Decimal(1).div(player.F.rate).times(50))
         if (player.paused || (!player.F.enabledrobots && hasUpgrade("F", 31))) {
             
@@ -134,11 +137,10 @@ addLayer("F", {
         if (hasUpgrade("F", 52)) {gen = gen.times(10)}
         if (hasUpgrade("F", 62)) {gen = gen.times(upgradeEffect("F", 62))}
         if (hasUpgrade("F", 65)) {gen = gen.times(5)}
-
+        gen = gen.times(player.G.generators.f.effect(player.G.generators.f.level).max(1))
         gen = gen.times(player.F.points.add(1))
-
         gen = gen.times(player.F.fakefactories.max(1))
-
+        gen = gen.pow(buyableEffect("H", 12))
         player.F.generation = gen
     },
     gainMult() { // Calculate the exponent on main currency from bonuses
@@ -164,7 +166,7 @@ addLayer("F", {
     },
     canReset() {
         try {
-            return player.E.points.gte(tmp.F.nextAt) && (hasUpgrade("E", 36) || player.F.total.gte(1))
+            return player.E.points.gte(tmp.F.nextAt) && (hasUpgrade("E", 36) || player.F.total.gte(1)) && !inChallenge("G", 21)
         }
         catch {
             return false
@@ -252,7 +254,11 @@ addLayer("F", {
         return effect
     },
     effectDescription() {
-        return "and your "+format(player.F.product)+" "+player.F.productname+" boost LP by "+format(this.effect())+"x"
+        let x = "and your "+format(player.F.product)+" "+player.F.productname+" boost LP by "+format(this.effect())+"x"
+        if (inChallenge("G", 22)) {
+            x += " & "+format(new Decimal("15").pow(player.F.product.add(1).log(2.5).add(1)))+"x"
+        }
+        return x
     },
     layerShown(){
         if (hasUpgrade("E", 36)) {

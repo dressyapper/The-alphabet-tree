@@ -16,7 +16,7 @@ addLayer("E", {
         },
     }},
     autoUpgrade() {
-        return hasUpgrade("&", 15)
+        return hasUpgrade("&", 15) && !inChallenge("G", 21)
     },
     update(diff) {
         if (player.E.input instanceof Decimal && player.E.input.eq(0)) {
@@ -38,8 +38,16 @@ addLayer("E", {
         return req
     }, // Can be a function that takes requirement increases into account
     resource: "E", // Name of prestige currency
-    baseResource: "D", // Name of resource prestige is based on
-    baseAmount() {return player.D.points}, // Get the current amount of baseResource
+    baseResource() {
+        if (inChallenge("G", 21)) {
+            return "Lexiconal Points"
+        }
+        return "D"}, // Name of resource prestige is based on
+    baseAmount() {
+        if (inChallenge("G", 21)) {
+            return player.points
+        }
+        return player.D.points}, // Get the current amount of baseResource
     type: "custom", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     exponent: 0.5, // Prestige currency exponent
     directMult() { // Calculate the multiplier for main currency from bonuses
@@ -79,6 +87,9 @@ addLayer("E", {
             req = req.times(buyableEffect("F",11))
         }
 
+        req = req.times(player.G.generators.e.effect(player.G.generators.e.level).max(1))
+        req = req.pow(buyableEffect("H", 12))
+
         return req
     },
     getNextAt() {
@@ -88,6 +99,9 @@ addLayer("E", {
     },
     canReset() {
         try {
+            if (inChallenge("G", 21)) {
+                return player.points.gte(tmp.E.nextAt)
+            }
             return player.D.points.gte(tmp.E.nextAt)
         }
         catch {
@@ -105,7 +119,7 @@ addLayer("E", {
     },
     generate() {
         let cap = new Decimal(10)
-        if (tmp.E.resetGain instanceof Decimal && !player.paused && !layerF.isTrading("CreationPlaza")) {
+        if (tmp.E.resetGain instanceof Decimal && !player.paused && !layerF.isTrading("CreationPlaza") && !inChallenge("G", 21)) {
             let pg
             if (player.F.currentTrading.includes("EnergyCo")) {
                 pg = player.E.points.add(1).log(2).div(10).min(100)
@@ -423,7 +437,7 @@ addLayer("E", {
     },
 
     autoenergize() {
-        if (hasUpgrade("$", 21) && player.E.input == "auto") {
+        if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11)) {
             tmp.E.clickables[10].onClick()
             tmp.E.clickables[11].onClick()
             tmp.E.clickables[12].onClick()

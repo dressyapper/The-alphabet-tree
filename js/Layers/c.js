@@ -35,13 +35,17 @@ addLayer("C", {
         if (player.E.energizer.c.gte(1)) mult = mult.times(layerE.earnformula.c(player.E.energizer.c))
         if (hasUpgrade("F", 35)) mult = mult.times(upgradeEffect("F", 35))
         if (hasUpgrade("F", 52)) mult = mult.times(10)
+        mult = mult.times(player.G.generators.c.effect(player.G.generators.c.level).max(1))
+        if (inChallenge("G", 21)) mult = new Decimal(1)
+        if (inChallenge("G", 21) && player.E.energizer.c.gte(1)) mult = mult.times(layerE.earnformula.c(player.E.energizer.c))
+        mult = mult.pow(buyableEffect("H", 12))
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
         return new Decimal(1)
     },
     autoUpgrade() {
-        return hasUpgrade("&", 13) && !inChallenge("C", 14)
+        return hasUpgrade("&", 13) && !(inChallenge("C", 14) || inChallenge("G", 15))
     },
     passiveGeneration() {
         let p = new Decimal(0)
@@ -471,7 +475,7 @@ addLayer("C", {
                 "blank",
             ],
     
-            unlocked() {return hasUpgrade("C", 11) || hasChallenge("C", 11) || hasUpgrade("$",22)}
+            unlocked() {return hasUpgrade("C", 11) || hasChallenge("C", 11) || hasUpgrade("$",22) || inChallenge("G", 15)}
         },
     }
 })

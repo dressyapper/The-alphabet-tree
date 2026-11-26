@@ -17,7 +17,7 @@ addLayer("A", {
         return req
     },
     autoUpgrade() {
-        return hasUpgrade("&", 11) && !inChallenge("C", 14) && !inChallenge("G", 13)
+        return hasUpgrade("&", 11) && !(inChallenge("C", 14) || inChallenge("G", 15)) && !inChallenge("G", 13)
     },
     ampersandformula() {
         let x = tmp[this.layer].resetGain
@@ -70,9 +70,9 @@ addLayer("A", {
         if (hasMilestone("B", 3)) mult = mult.times(25)
         if (hasUpgrade("C", 12)) mult = mult.times(1.2)
         if (hasUpgrade("B", 36)) mult = mult.times(6)
-        if (inChallenge("C", 12)) mult = mult.div(inChallengeEffect("C", 12))
+        if (inChallenge("C", 12) || inChallenge("G", 15)) mult = mult.div(inChallengeEffect("C", 12))
         if (hasChallenge("C", 12)) mult = mult.times(challengeEffect("C", 12))
-        if (inChallenge("C", 13)) mult = mult.div(inChallengeEffect("C", 13))
+        if (inChallenge("C", 13) || inChallenge("G", 15)) mult = mult.div(inChallengeEffect("C", 13))
         if (hasUpgrade("B", 41)) mult = mult.times(15)
         if (hasUpgrade("D", 12) && player.D.mode == "Dusk") mult = mult.div(3)
         if (hasUpgrade("D", 12) && player.D.mode == "Dawn") mult = mult.times(new Decimal(player.A.resetTime).pow(0.01))
@@ -87,7 +87,10 @@ addLayer("A", {
         if (hasUpgrade("F", 52)) mult = mult.times(10)
         mult = mult.times(player.G.generators.a.effect(player.G.generators.a.level).max(1))
         if (inChallenge("G", 14)) mult = mult.pow(0.1)
-
+        if (inChallenge("G", 21)) mult = new Decimal(1)
+        if (inChallenge("G", 21) && player.E.energizer.a.gte(1)) mult = mult.times(layerE.earnformula.a(player.E.energizer.a))
+        if (hasUpgrade("H", 12)) mult = mult.pow(1.1)
+        mult = mult.pow(buyableEffect("H", 12))
         
         return mult
     },
@@ -129,6 +132,8 @@ addLayer("A", {
             if (hasUpgrade("D", 12) && player.D.mode == "Dusk") cangen = true
             if (hasUpgrade("D", 12) && player.offTime && player.D.mode == "Dawn") cangen = true
 
+            if (inChallenge("G", 15)) cangen = false
+
 
             return cangen
         }
@@ -149,7 +154,7 @@ addLayer("A", {
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
         let exp = new Decimal(1)
-        if (inChallenge("C", 15)) exp = new Decimal(0.25)
+        if (inChallenge("C", 15) || inChallenge("G", 15)) exp = new Decimal(0.25)
 
 
         return exp

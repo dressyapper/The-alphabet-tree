@@ -426,7 +426,7 @@ var interval = setInterval(function() {
 	else {
 		offtime(false)
 	}
-	if (player.devSpeed) diff *= player.devSpeed
+	if (player.gameSpeed) diff *= player.gameSpeed
 	player.time = now
 	if (needCanvasUpdate){ resizeCanvas();
 		needCanvasUpdate = false;

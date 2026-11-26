@@ -83,7 +83,7 @@ function getPointGen() {
 	if (hasMilestone("B", 5)) gain = gain.times(100)
 	if (hasUpgrade("A", 42)) gain = gain.times(upgradeEffect("A", 42))
 	if (hasUpgrade("A", 44)) gain = gain.times(22)
-	if (inChallenge("C", 11)) gain = gain.div(inChallengeEffect("C", 11))
+	if (inChallenge("C", 11) || inChallenge("G", 15)) gain = gain.div(4)
 	if (hasChallenge("C", 11)) gain = gain.times(challengeEffect("C", 11))
 	if (hasUpgrade("C", 12)) gain = gain.times(1.2)
 	if (hasUpgrade("C", 13)) gain = gain.times(10)	
@@ -91,12 +91,12 @@ function getPointGen() {
 	if (hasUpgrade("A", 45)) gain = gain.times(3)
 	if (hasUpgrade("A", 46)) gain = gain.times(3)
 	if (hasUpgrade("C", 23)) gain = gain.times(upgradeEffect("C", 23))
-	if (inChallenge("C", 13)) gain = gain.div(inChallengeEffect("C", 13))
+	if (inChallenge("C", 13) || inChallenge("G", 15)) gain = gain.div(inChallengeEffect("C", 13))
 	if (hasUpgrade("C", 24)) gain = gain.times(1e4)	
 	if (hasUpgrade("B", 42)) gain = gain.times(30)	
 	if (hasUpgrade("B", 43)) gain = gain.times(upgradeEffect("B", 43))
 	if (hasChallenge("C", 13)) gain = gain.times(challengeEffect("C", 13))
-	if (inChallenge("C", 15)) gain = gain.pow(0.25)
+	if (inChallenge("C", 15) || inChallenge("G", 15)) gain = gain.pow(0.25)
 	if (hasChallenge("C", 15)) gain = gain.pow(1.1)
 	gain = gain.times(layerEffect("D"))
 	if (hasUpgrade("$", 13)) gain = gain.times(tmp.Ach.pointeff)
@@ -146,6 +146,13 @@ function getPointGen() {
 		}
 	}
 	if (inChallenge("G", 14)) gain = gain.add(buyableEffect("B", 21))
+	if (inChallenge("G", 21)) gain = new Decimal(1)
+	if (player.E.energizer.lp.gte(1) && inChallenge("G", 21)) gain = gain.times(layerE.earnformula.lp(player.E.energizer.lp))
+	if (inChallenge("G", 22)) gain = gain.pow(0.25)
+	if (inChallenge("G", 22)) gain = gain.times(new Decimal("15").pow(player.F.product.add(1).log(2.5).add(1)))
+	gain = gain.pow(layerEffect("H"))
+	if (hasUpgrade("H", 11)) gain = gain.pow(1.2)
+	gain = gain.pow(buyableEffect("H", 11))
 	
 
 
@@ -204,6 +211,14 @@ function getPointGen() {
 	}
 
 	return gain
+}
+
+function getGameSpeed() {
+	let x = new Decimal(1)
+	
+	if (inChallenge("G", 16)) x = new Decimal(1).div(new Decimal(player.G.resetTime).add(1.01).log(2**challengeCompletions("G", 16)+2)).min(1).max(0.001)
+
+	return x
 }
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values

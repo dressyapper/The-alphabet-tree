@@ -27,6 +27,10 @@ addLayer("D", {
         if (hasUpgrade("F", 35)) mult = mult.times(upgradeEffect("F", 35))
         if (layerF.isTrading("DiverseCorporation")) mult = mult.times(layerF.effect("DiverseCorporation"))
         if (hasUpgrade("F", 52)) mult = mult.times(10)
+        mult = mult.times(player.G.generators.d.effect(player.G.generators.d.level).max(1))
+        if (inChallenge("G", 21)) mult = new Decimal(1)
+        if (inChallenge("G", 21) && player.E.energizer.d.gte(1)) mult = mult.times(layerE.earnformula.d(player.E.energizer.d))
+        mult = mult.pow(buyableEffect("H", 12))
         return mult
     },
     directMult() {
@@ -36,6 +40,7 @@ addLayer("D", {
         if (hasUpgrade("D", 56)) mult = mult.times(5)
 
         if (hasUpgrade("D", 15) && player.D.mode == "Dusk" && !player.offTime) mult = mult.pow(0.5)
+        if (inChallenge("G", 21)) mult = new Decimal(1)
         //mult = mult.times(layerEffect("E"))
         return mult
     },
@@ -61,7 +66,7 @@ addLayer("D", {
         return pg
     },
     autoUpgrade() {
-        return hasUpgrade("&", 14) && !inChallenge("C", 14)
+        return hasUpgrade("&", 14) && !(inChallenge("C", 14) || inChallenge("G", 15))
     },
     /*effectDescription() {
         return ""

@@ -116,6 +116,12 @@ addLayer("&", {
   
             }
         },
+        16: {
+            title: "Automator 6",
+            description: "Automate F upgrades",
+            cost: new Decimal("1e600"),
+            unlocked() {return true},
+        },
 
         71: {
             title: "B Buyable Automator",
