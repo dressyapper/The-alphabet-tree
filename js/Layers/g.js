@@ -201,6 +201,7 @@ addLayer("G", {
         },
 
         gps: new Decimal(0),
+        expgps: new Decimal(1.1),
 
         genbuyableid: {
             lp: 11,
@@ -286,7 +287,13 @@ addLayer("G", {
             player.G.generators[i].amt = getBuyableAmount("G", player.G.genbuyableid[i])
         }
 
-        player.G.gps = player.G.generators.lp.power.max(1).times(player.G.generators.a.power.max(1).times(player.G.generators["&"].power.max(1).times(player.G.generators.b.power.max(1).times(player.G.generators.c.power.max(1).times(player.G.generators.d.power.max(1).times(player.G.generators.e.power.max(1).times(player.G.generators.f.power.max(1))))))))
+        if (player.G.upgrades.length >= 56) {
+            player.G.gps = player.G.generators.lp.power.max(1).times(player.G.generators.a.power.max(1).times(player.G.generators["&"].power.max(1).times(player.G.generators.b.power.max(1).times(player.G.generators.c.power.max(1).times(player.G.generators.d.power.max(1).times(player.G.generators.e.power.max(1).times(player.G.generators.f.power.max(1)))))))).pow(player.G.expgps)
+        }
+        else {
+            player.G.gps = player.G.generators.lp.power.max(1).times(player.G.generators.a.power.max(1).times(player.G.generators["&"].power.max(1).times(player.G.generators.b.power.max(1).times(player.G.generators.c.power.max(1).times(player.G.generators.d.power.max(1).times(player.G.generators.e.power.max(1).times(player.G.generators.f.power.max(1))))))))
+        }
+
 
 
 
@@ -375,6 +382,16 @@ addLayer("G", {
         base.d = base.d.pow(buyableEffect("H", 12))
         base.e = base.e.pow(buyableEffect("H", 12))
         base.f = base.f.pow(buyableEffect("H", 12))
+
+        if (hasUpgrade("I", 11)) {
+            base.a = base.a.times(2)
+            base["&"] = base["&"].times(2)
+            base.b = base.b.times(2)
+            base.c = base.c.times(2)
+            base.d = base.d.times(2)
+            base.e = base.e.times(2)
+            base.f = base.f.times(2)
+        }
 
         
 
@@ -1399,7 +1416,7 @@ addLayer("G", {
         },
         gps: {
             title: "GPS",
-            body: "GPS (Generator Power Score) is the product of all generator power. <br>GPS upgrades are free.",
+            body: "GPS (Generator Power Score) is the product of all generator power. <br>GPS upgrades are free. <br>Getting 56 G upgrades (anti generator and gps upgrades) gives a ^"+format(player ? player.G.expgps : 1)+" boost to GPS",
         }
     },
     challenges: {
@@ -1804,7 +1821,7 @@ addLayer("G", {
                 return x
             },
             onEnter() {
-                player.F.points = new Decimal(1)
+                addPoints("F", 1)
             }
 
         },
@@ -1900,7 +1917,12 @@ addLayer("G", {
                 "prestige-button",
                 "blank",
                 ["display-text", function() { 
-                    return 'You have <h2 style="color: ' + tmp[this.layer].color + +'; text-shadow: 0px 0px 10px ' + tmp[this.layer].color + '; display: inline;"> ' + format(player.G.gps)+'</h2> GPS (Generator Power Score)';
+                    if (player.G.upgrades.length >= 56) {
+                        return 'You have <h2 style="color: ' + tmp[this.layer].color + +'; text-shadow: 0px 0px 10px ' + tmp[this.layer].color + '; display: inline;"> ' + format(player.G.gps)+'</h2> GPS (Generator Power Score), which is original gps raised to <h2 style="color: ' + tmp[this.layer].color + +'; text-shadow: 0px 0px 10px ' + tmp[this.layer].color + '; display: inline;"> ^' + format(player.G.expgps)+'</h2>';
+                    }
+                    else {
+                        return 'You have <h2 style="color: ' + tmp[this.layer].color + +'; text-shadow: 0px 0px 10px ' + tmp[this.layer].color + '; display: inline;"> ' + format(player.G.gps)+'</h2> GPS (Generator Power Score)'
+                    }
                 }],
                 "blank",
                 ["upgrades",[3,4,5,6,7,8,9,10]],

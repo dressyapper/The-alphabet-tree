@@ -100,7 +100,9 @@ addLayer("B", {
         else {mult = mult.times(player.G.generators.b.effect(player.G.generators.b.level).max(1))}
         if (inChallenge("G", 21)) mult = new Decimal(1)
         if (inChallenge("G", 21) && player.E.energizer.b.gte(1)) mult = mult.times(layerE.earnformula.b(player.E.energizer.b))
+        if (hasUpgrade("H", 13)) mult = mult.pow(1.08)
         mult = mult.pow(buyableEffect("H", 12))
+        if (hasUpgrade("I", 11)) mult = mult.times(2)
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses

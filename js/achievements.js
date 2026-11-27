@@ -658,6 +658,16 @@ addLayer("Ach", {
                 return desc
             },
         },
+        81: {
+            name: "INFINITE",
+            done() {
+                return player.I.total.gte(1)
+            },
+            tooltip() {
+                let desc = "Reset for I"
+                return desc
+            },
+        },
         
     },
     pointeff() {

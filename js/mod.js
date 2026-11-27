@@ -153,6 +153,7 @@ function getPointGen() {
 	gain = gain.pow(layerEffect("H"))
 	if (hasUpgrade("H", 11)) gain = gain.pow(1.2)
 	gain = gain.pow(buyableEffect("H", 11))
+	if (hasUpgrade("I", 11)) gain = gain.times(2)
 	
 
 
@@ -208,6 +209,10 @@ function getPointGen() {
 
 	if (player.points.add(gain).gte(new Decimal(2).pow(1024)) && !player.brokeninf) {
 		gain = new Decimal(0)
+		tmp.reachedInf = true
+	}
+	else {
+		tmp.reachedInf = false
 	}
 
 	return gain

@@ -440,6 +440,9 @@ var interval = setInterval(function() {
 	fixNaNs()
 	adjustPopupTime(trueDiff)
 	updateParticles(trueDiff)
+	if (tmp.reachedInf) {
+		player.points = new Decimal(1.79e308)
+	}
 	ticking = false
 	for (i in layers) {
 		if (i == "egg") return

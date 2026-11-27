@@ -58,7 +58,12 @@ addLayer("&", {
                 buyBuyable("B", 12)
             }
         }   
+
+        if (hasUpgrade("&", 83) && hasUpgrade("F", 61)) {
+            buyBuyable("F", 11)
+        }
     },
+
     generate() {
         if (hasUpgrade("$", 16)) {
             addPoints("&", tmp.A.ampersandformula.times(0.001))
@@ -125,7 +130,7 @@ addLayer("&", {
 
         71: {
             title: "B Buyable Automator",
-            description: "Permanently buy both B buyables constantly",
+            description: "Buy both B buyables constantly",
             cost: new Decimal(1e100),
             unlocked() {return true},
             onPurchase() {
@@ -155,7 +160,35 @@ addLayer("&", {
             description: "Keep Ampersand booster",
             cost: new Decimal("1e520"),
             unlocked() {return true},
-        }
+        },
+        82: {
+            title: "Factory Supplier",
+            description: "Gain passive energy drinks every second based on product",
+            cost: new Decimal("1e600"),
+            effect() {
+                return player.F.product.add(1).log(10).times(5).pow(player.F.product.add(1).log(1e10).max(1))
+            },
+            effectDisplay() {
+                if (this.effect().gte(Infinity)) {
+                    return "+"+format(upgradeEffect(this.layer, this.id))+" (CAPPED)"
+                }
+                else {
+                    return "+"+format(upgradeEffect(this.layer, this.id))+""
+                }
+            },
+
+
+            currencyLayer: "F",
+            currencyInternalName: "product",
+            currencyDisplayName() {return player.F.productname},
+            unlocked() {return player.H.total.gte(100)},
+        },
+        83: {
+            title: "AutoEnergyFactory",
+            description: "Buy Energy Factories constantly",
+            cost: new Decimal("1e720"),
+            unlocked() {return player.H.total.gte(1000)},
+        },
 
     },
     milestones: {

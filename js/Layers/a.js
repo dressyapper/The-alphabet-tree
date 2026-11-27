@@ -33,6 +33,9 @@ addLayer("A", {
         if (hasUpgrade("E", 22)) {d = d.div(1e50)}
         if (hasUpgrade("E", 33)) {d = d.div(1e95)}
         d = d.div(player.G.generators['&'].effect(player.G.generators["&"].level))
+        if (player.points.gte(1.79e308) && !player.brokeninf) {
+            player["&"].points = new Decimal(0)
+            return new Decimal(0)}
         try {
             return x.div(d).add(new Decimal(hasAchievement("Ach", 33)+0))
         }
@@ -91,6 +94,8 @@ addLayer("A", {
         if (inChallenge("G", 21) && player.E.energizer.a.gte(1)) mult = mult.times(layerE.earnformula.a(player.E.energizer.a))
         if (hasUpgrade("H", 12)) mult = mult.pow(1.1)
         mult = mult.pow(buyableEffect("H", 12))
+        if (hasUpgrade("I", 11)) mult = mult.times(2)
+
         
         return mult
     },

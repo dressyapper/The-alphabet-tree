@@ -89,6 +89,7 @@ addLayer("E", {
 
         req = req.times(player.G.generators.e.effect(player.G.generators.e.level).max(1))
         req = req.pow(buyableEffect("H", 12))
+        if (hasUpgrade("I", 11)) req = req.times(2)
 
         return req
     },
@@ -429,7 +430,7 @@ addLayer("E", {
             title: "Energy",
             description: "Use all your energy to do something...",
             cost() {
-                return player.E.points
+                return new Decimal(0)
             },
             unlocked() {return player.E.upgrades.length >= 17},
         },

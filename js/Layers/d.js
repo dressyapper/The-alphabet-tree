@@ -30,7 +30,9 @@ addLayer("D", {
         mult = mult.times(player.G.generators.d.effect(player.G.generators.d.level).max(1))
         if (inChallenge("G", 21)) mult = new Decimal(1)
         if (inChallenge("G", 21) && player.E.energizer.d.gte(1)) mult = mult.times(layerE.earnformula.d(player.E.energizer.d))
+        if (hasUpgrade("H", 15)) mult = mult.pow(1.04)
         mult = mult.pow(buyableEffect("H", 12))
+        if (hasUpgrade("I", 11)) mult = mult.times(2)
         return mult
     },
     directMult() {

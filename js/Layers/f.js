@@ -26,7 +26,7 @@ addLayer("F", {
 
     }},
     autoUpgrade() {
-        return hasUpgrade("&", 16)
+        return hasUpgrade("&", 16) && player.F.total.gte(1)
     },
     color: "rgb(0, 0, 255)",
     milestonePopups: true,
@@ -59,6 +59,10 @@ addLayer("F", {
             else {
                 player.F.product = p
             }
+        }
+
+        if (hasUpgrade("&", 82)) {
+            player.F.energydrink = player.F.energydrink.add(upgradeEffect("&", 82).times(diff).floor())
         }
 
         for (i in player.F.currentTrading) {
@@ -141,6 +145,8 @@ addLayer("F", {
         gen = gen.times(player.F.points.add(1))
         gen = gen.times(player.F.fakefactories.max(1))
         gen = gen.pow(buyableEffect("H", 12))
+        if (hasMilestone("H", 2)) {gen = gen.times(100)}
+        if (hasUpgrade("I", 11)) {gen = gen.times(2)}
         player.F.generation = gen
     },
     gainMult() { // Calculate the exponent on main currency from bonuses
@@ -174,17 +180,11 @@ addLayer("F", {
     },
     onPrestige() {
         let upg = player.F.upgrades
-        player.F.upgrades = []
         player.F.energydrink = new Decimal(0)
         player.F.product = new Decimal(0)
         player.F.enabledrobots = true
 
         let factoryupg = [51,52,53,54]
-        for (i in factoryupg) {
-            if (upg.includes(factoryupg[i])) {
-                player.F.upgrades.push(factoryupg[i])
-            }
-        }
         
     },
     resource: "F", // Name of prestige currency
@@ -206,8 +206,19 @@ addLayer("F", {
 
         let keep = ["productname"]
         let upg = player.F.upgrades
+        let upgs = []
+
+        if (hasUpgrade("F", 51) && layers[reset].row != this.row) {upgs.push(51)}
+        if (hasUpgrade("F", 52) && layers[reset].row != this.row) {upgs.push(52)}
+        if (hasUpgrade("F", 53) && layers[reset].row != this.row) {upgs.push(53)}
+        if (hasUpgrade("F", 54) && layers[reset].row != this.row) {upgs.push(54)}
+
+        if (layers[reset].row != this.row) {upgs = []}
 
         layerDataReset(this.layer, keep)
+
+        player.F.upgrades = upgs
+
 
         
     },
@@ -400,7 +411,7 @@ addLayer("F", {
             unlocked() {return hasUpgrade("F",24)},
         },
         26: {
-            title: "Factory Cutomation",
+            title: "Cool Factory",
             description: "Generate C based on your Product (capped at 250%)",
             cost: new Decimal(25000),
             effect() {
@@ -632,7 +643,7 @@ addLayer("F", {
             description: 'Each energy factory makes normal factories 25x cheaper compounding, capped at 1e1000',
             cost: new Decimal(1),
             effect() {
-                return getBuyableAmount("F", 11).pow(25).min("1e1000")
+                return getBuyableAmount("F", 11).pow(25).min("1e1000").add(1)
             },
             effectDisplay() {
                 if (this.effect().gte("1e1000")) {
@@ -642,7 +653,7 @@ addLayer("F", {
                     return format(upgradeEffect(this.layer, this.id))+"x"
                 }
             },
-            unlocked() {return hasUpgrade("F", 51) && hasUpgrade("F", 52) && hasUpgrade("F", 53) && hasUpgrade("F", 66) || hasUpgrade("F", 54)}
+            unlocked() {return hasUpgrade("F", 51) && hasUpgrade("F", 52) && hasUpgrade("F", 53) && hasUpgrade("F", 66) || hasUpgrade("F", 54) || hasUpgrade("&", 82)}
         },
 
 
@@ -804,7 +815,7 @@ addLayer("F", {
                     return "Costs "+this.cost()+" Product (hold to buy max)<br><b>You have "+player.F.energydrink+" Energy Drinks"
                 }
                 else {
-                    return "Costs "+this.cost()+" Product<br><b>You have "+player.F.energydrink+" Energy Drinks"
+                    return "Costs "+this.cost()+" Product<br><b>You have "+format(player.F.energydrink)+" Energy Drinks"
                 }
             },
             onHold() {

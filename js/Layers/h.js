@@ -21,11 +21,12 @@ addLayer("H", {
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     branches: ["G", "H"],
     exponent() {
-        let exp = new Decimal(1)
+        let exp = new Decimal(1.1)
         return exp
     }, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
+        if (hasUpgrade("I", 11)) mult = mult.times(2)
         return mult
     },
     onPrestige(gain) {
@@ -59,7 +60,6 @@ addLayer("H", {
         if (!cangenerate()) {
             pg = new Decimal(0)
         }
-        if (hasUpgrade("D", 12) && player.offTime && player.D.mode == "Dawn") pg = pg.neg()
         return pg
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -101,16 +101,40 @@ addLayer("H", {
         12: {
             title: "A good boost",
             description: "^1.1 A multiplier",
-            cost: new Decimal(1000),
-            unlocked() {return true},
+            cost: new Decimal(150),
+            unlocked() {return hasUpgrade("H", 11)},
+        },
+        13: {
+            title: "Boost of Exponentiality",
+            description: "^1.08 B multiplier",
+            cost: new Decimal(200),
+            unlocked() {return hasUpgrade("H", 12)},
+        },
+        14: {
+            title: "Cost worthy boost",
+            description: "^1.06 C multiplier",
+            cost: new Decimal(250),
+            unlocked() {return hasUpgrade("H", 13)},
+        },
+        15: {
+            title: "Disco Exponent",
+            description: "^1.04 D multiplier",
+            cost: new Decimal(300),
+            unlocked() {return hasUpgrade("H", 14)},
         },
     },
     milestones: {
         1: {
-            requirementDescription: "100 H",
-            effectDescription: "Unlock a buyable",
+            requirementDescription: "100 Total H",
+            effectDescription: "Unlock 2 buyables",
             unlocked() {return true},
-            done() {return player.A.points.gte(1e12)},
+            done() {return player.H.total.gte(100)},
+        },
+        2: {
+            requirementDescription: "2000 Total H",
+            effectDescription: "100x F product",
+            unlocked() {return true},
+            done() {return player.H.total.gte(2000)},
         },
     },
     buyables: {
@@ -118,13 +142,13 @@ addLayer("H", {
             title: "HydroFlux",
             description: "LP boost",
             purchaseLimit: function() {
-                let limit = new Decimal(1000)
+                let limit = new Decimal(10)
 
                 return limit.floor()
             },
             unlocked() {return hasMilestone("H", 1)},
             cost(x) {
-                return new Decimal(1.2).pow(x).times(100)
+                return new Decimal(1.2).pow(x).times(100).pow(x.div(5).max(1))
             },
             display() {
                 if (this.purchaseLimit()) {
@@ -152,7 +176,7 @@ addLayer("H", {
             title: "HydroPower",
             description: "A-G boost",
             purchaseLimit: function() {
-                let limit = new Decimal(1000)
+                let limit = new Decimal(5)
 
                 return limit.floor()
             },
@@ -177,7 +201,7 @@ addLayer("H", {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             effect(x) {
-                let eff = new Decimal(1.5).pow(x.div(10))
+                let eff = new Decimal(2).pow(x.div(10))
 
                 return eff
             },
