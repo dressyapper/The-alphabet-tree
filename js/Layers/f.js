@@ -185,6 +185,18 @@ addLayer("F", {
         player.F.enabledrobots = true
 
         let factoryupg = [51,52,53,54]
+        if (hasUpgrade("F", 51)) {
+            player.F.upgrades.push(51)
+        }
+        if (hasUpgrade("F", 52)) {
+            player.F.upgrades.push(52)
+        }
+        if (hasUpgrade("F", 53)) {
+            player.F.upgrades.push(53)
+        }
+        if (hasUpgrade("F", 54)) {
+            player.F.upgrades.push(54)
+        }
         
     },
     resource: "F", // Name of prestige currency
