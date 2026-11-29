@@ -143,7 +143,7 @@ addLayer("E", {
         
 
             if (hasUpgrade("E", 21)) {
-                addPoints("E", tmp.E.resetGain.times(pg))
+                addPoints("E", tmp.E.resetGain.times(pg).times(player.gameSpeed).add(1))
             } 
         }
         return cap
