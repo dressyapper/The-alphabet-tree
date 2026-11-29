@@ -26,7 +26,7 @@ addLayer("F", {
 
     }},
     autoUpgrade() {
-        return hasUpgrade("&", 16) && player.F.total.gte(1)
+        return hasUpgrade("&", 16) && player.F.total.gte(1) && player.F.resetTime > 0.5
     },
     color: "rgb(0, 0, 255)",
     milestonePopups: true,
@@ -186,16 +186,16 @@ addLayer("F", {
 
         let factoryupg = []
         if (hasUpgrade("F", 51)) {
-            factoryupg.push(51)
+            factoryupg.push('51')
         }
         if (hasUpgrade("F", 52)) {
-            factoryupg.push(52)
+            factoryupg.push('52')
         }
         if (hasUpgrade("F", 53)) {
-            factoryupg.push(53)
+            factoryupg.push('53');
         }
         if (hasUpgrade("F", 54)) {
-            factoryupg.push(54)
+            factoryupg.push('54')
         }
 
         player.F.upgrades = factoryupg
