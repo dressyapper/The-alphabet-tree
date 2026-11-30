@@ -1732,7 +1732,7 @@ addLayer("G", {
             completionLimit: 5,
             rewardDescription() {
                 let x
-                if (challengeCompletions("G",14) == 0) {
+                if (challengeCompletions("G",16) == 0) {
                     x = "Unlock the D generator"
                 }
                 else {
