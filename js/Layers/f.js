@@ -40,6 +40,7 @@ addLayer("F", {
             if (hasUpgrade("F", 31)) {
                 if ((player.E.points.gt(1) || hasUpgrade("F", 53))) {
                     if (!hasUpgrade("F", 53)) {
+                        console.log(p.toString())
                         player.F.product = p
 
                         let e = (player.E.points.pow(0.1).div(100).add(1))
@@ -51,18 +52,18 @@ addLayer("F", {
                         if (player.E.points.div(e).sub(1).gt(0)) {
                             player.E.points = player.E.points.div(e).sub(1)
                         }
+                        else {
+                            player.F.product = p
+                        }
+                    }
                     else {
                         player.F.product = p
                     }
                 }
                 else {
-
+                    player.F.product = p
                 }
             }
-            else {
-                player.F.product = p
-            }
-        }
         }
 
         if (hasUpgrade("&", 82)) {
