@@ -5,6 +5,7 @@ addLayer("B", {
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
+        shown: false,
     }},
     autoUpgrade() {
         return hasUpgrade("&", 12) && !(inChallenge("C", 14) || inChallenge("G", 15))
@@ -30,7 +31,7 @@ addLayer("B", {
     doReset(reset) {
         if (layers[reset].row <= this.row) return 
 
-        let keep = []
+        let keep = ["shown"]
 
         if (hasUpgrade("&", 73)) keep.push("buyables")
 
@@ -103,6 +104,7 @@ addLayer("B", {
         if (hasUpgrade("H", 13)) mult = mult.pow(1.08)
         mult = mult.pow(buyableEffect("H", 12))
         if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses

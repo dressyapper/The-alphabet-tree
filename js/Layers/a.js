@@ -5,6 +5,7 @@ addLayer("A", {
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
+        shown: true,
     }},
     color: "rgb(255, 0, 0)",
     milestonePopups: true,
@@ -95,6 +96,7 @@ addLayer("A", {
         if (hasUpgrade("H", 12)) mult = mult.pow(1.1)
         mult = mult.pow(buyableEffect("H", 12))
         if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
 
         
         return mult
@@ -168,7 +170,7 @@ addLayer("A", {
     hotkeys: [
         {key: "a", description: "A: Reset for A", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
-    layerShown(){return true},
+    layerShown(){return player[this.layer].shown},
     infoboxes: {
         start: {
             title: "The beginning",

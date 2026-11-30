@@ -27,6 +27,8 @@ addLayer("H", {
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
+            
         return mult
     },
     onPrestige(gain) {

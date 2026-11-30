@@ -46,8 +46,11 @@ addLayer("F", {
 
                         if (layerF.isTrading("FactoryProducers")) e = e.pow(3)
                         if (hasUpgrade("F", 41)) e = e.pow(0.3)
-                        player.E.points = player.E.points.div(e).sub(1)
-                    }
+
+
+                        if (player.E.points.div(e).sub(1).gt(0)) {
+                            player.E.points = player.E.points.div(e).sub(1)
+                        }
                     else {
                         player.F.product = p
                     }
@@ -59,6 +62,7 @@ addLayer("F", {
             else {
                 player.F.product = p
             }
+        }
         }
 
         if (hasUpgrade("&", 82)) {
@@ -147,6 +151,7 @@ addLayer("F", {
         gen = gen.pow(buyableEffect("H", 12))
         if (hasMilestone("H", 2)) {gen = gen.times(100)}
         if (hasUpgrade("I", 11)) {gen = gen.times(2)}
+        if (hasUpgrade("I", 13)) {gen = gen.times(upgradeEffect("I", 13))}
         player.F.generation = gen
     },
     gainMult() { // Calculate the exponent on main currency from bonuses
@@ -691,7 +696,7 @@ addLayer("F", {
         62: {
             title: "Supercharger",
             description: 'Energy boosts product gain even more along with energy charge dividing rate',
-            cost: new Decimal(1e23),
+            cost: new Decimal(7e22),
             effect() {
                 return player.E.points.pow(0.1).add(1)
             },
@@ -724,7 +729,7 @@ addLayer("F", {
         64: {
             title: "Better Energy Factories",
             description: 'Energy Factories are 10x better and cost base is 10x less',
-            cost: new Decimal(1e27),
+            cost: new Decimal(2e26),
 
 
             currencyLayer: "F",

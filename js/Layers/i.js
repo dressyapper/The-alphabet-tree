@@ -54,16 +54,17 @@ addLayer("I", {
         }
 
         player["&"].points = new Decimal(0)
+
+
+        player.I.infinities = player.I.infinities.add(player.I.infgain)
     },
     doReset(reset) {
         if (layers[reset].row <= this.row) return 
 
-        let keep = []
+        let keep = [""]
 
         layerDataReset(this.layer, keep)
 
-        player.I.infinities = player.I.infinities.add(player.I.infgain)
-        player["&"].points = new Decimal(0)
 
     },
     prestigeButtonText() {
@@ -106,7 +107,7 @@ addLayer("I", {
     layerShown(){if (player.points.gte(1.79e308)) {
         player[this.layer].shown = true
     }
-    return player[this.layer].shown},
+    return false},
     infoboxes: {
         start: {
             title: "Infinity",
@@ -129,8 +130,74 @@ addLayer("I", {
             cost: new Decimal(1),
             unlocked() {return true},
         },
+        12: {
+            title: "Synergy Infinity",
+            description: "Infinites boost LP",
+            cost: new Decimal(1),
+            effect() {
+                let eff = player.I.infinities.pow(1.05)
+
+
+                if (player.I.infinities.gte(1000)) {
+                    eff = new Decimal(1000).pow(1.05).add(player.I.infinities.sub(970).pow(new Decimal(1.03)))
+                }
+
+
+                return eff
+            },
+            effectDisplay() {
+                return format(upgradeEffect(this.layer, this.id))+"x"
+            },
+            unlocked() {return hasUpgrade("I", 11)},
+        },
+        13: {
+            title: "Synergy Point",
+            description() {return "Infinity Points boost A-H capped at "+format(this.effectCap())+" (for every "+format(this.capincrease())+" infinities, cap increased by 15x)"+(this.effect().gte(this.effectCap()) ? "(CAPPED)" : "")},
+            cost: new Decimal(1),
+            effect() {
+                let eff = new Decimal(1.05).pow(player.I.points)
+
+
+                
+
+                if (eff.gte(this.effectCap())) {
+                    return this.effectCap()
+                }
+                else {
+                    return eff
+                }
+            },
+            effectCap() {
+                let cap = new Decimal(100)
+
+                cap = cap.times(new Decimal(15).pow(player.I.infinities.div(this.capincrease()).floor()))
+
+                return cap
+            },
+            capincrease() {
+                let inc = new Decimal(100)
+
+                return inc
+            },
+            effectDisplay() {
+                return format(upgradeEffect(this.layer, this.id))+"x"
+            },
+            unlocked() {return hasUpgrade("I", 12)},
+        },
     },
     milestones: {
+        1: {
+            requirementDescription: "15 Infinities",
+            effectDescription: "Unlock %",
+            unlocked() {return true},
+            done() {return player.I.infinities.gte(1e12)},
+        },
+        2: {
+            requirementDescription: "30 Infinities",
+            effectDescription: "Unlock the Infinity tree",
+            unlocked() {return true},
+            done() {return player.I.infinities.gte(1e12)},
+        },
     },
     buyables: {
         11: {

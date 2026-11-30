@@ -125,7 +125,7 @@ addLayer("&", {
             title: "Automator 6",
             description: "Automate F upgrades",
             cost: new Decimal("1e600"),
-            unlocked() {return true},
+            unlocked() {return hasAchievement("Ach", 72)},
         },
 
         71: {

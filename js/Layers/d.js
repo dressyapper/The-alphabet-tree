@@ -33,6 +33,7 @@ addLayer("D", {
         if (hasUpgrade("H", 15)) mult = mult.pow(1.04)
         mult = mult.pow(buyableEffect("H", 12))
         if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
         return mult
     },
     directMult() {
@@ -497,6 +498,9 @@ addLayer("D", {
                 else {
                     player.D.mode = "Day"
                 }
+            },
+            unlocked() {
+                return hasUpgrade("D", 11)
             }
             
         },

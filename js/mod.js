@@ -2,7 +2,7 @@ let modInfo = {
 	name: "The Lexicon Tree",
 	author: "me",
 	pointsName: "Lexiconal Points",
-	modFiles: ["Layers/a.js","Layers/b.js","Layers/c.js","Layers/d.js","Layers/e.js","Layers/f.js","Layers/g.js","Layers/h.js","Layers/i.js","Layers/j.js","Layers/k.js","Layers/l.js","Layers/m.js","Layers/n.js","Layers/o.js","Layers/p.js","Layers/q.js","Layers/r.js","Layers/s.js","Layers/t.js","Layers/u.js","Layers/v.js","Layers/w.js","Layers/x.js","Layers/y.js","Layers/z.js","achievements.js", "tree.js","dev.js","Layers/Sublayers/&.js", "Layers/Sublayers/$.js", "Layers/Sublayers/QM.js", "Layers/Sublayers/^.js", "egg.js","sachievements.js"],
+	modFiles: ["Layers/a.js","Layers/b.js","Layers/c.js","Layers/d.js","Layers/e.js","Layers/f.js","Layers/g.js","Layers/h.js","Layers/i.js","Layers/j.js","Layers/k.js","Layers/l.js","Layers/m.js","Layers/n.js","Layers/o.js","Layers/p.js","Layers/q.js","Layers/r.js","Layers/s.js","Layers/t.js","Layers/u.js","Layers/v.js","Layers/w.js","Layers/x.js","Layers/y.js","Layers/z.js","achievements.js", "tree.js","dev.js","Layers/Sublayers/&.js", "Layers/Sublayers/$.js", "Layers/Sublayers/QM.js", "Layers/Sublayers/^.js","Layers/Sublayers/%.js", "egg.js","sachievements.js"],
 
 	discordName: "",
 	discordLink: "",
@@ -154,6 +154,8 @@ function getPointGen() {
 	if (hasUpgrade("H", 11)) gain = gain.pow(1.2)
 	gain = gain.pow(buyableEffect("H", 11))
 	if (hasUpgrade("I", 11)) gain = gain.times(2)
+	gain = gain.pow(player["%"].effect.lp || 1)
+	if (hasUpgrade("I", 12)) gain = gain.times(upgradeEffect("I", 12))
 	
 
 
@@ -312,16 +314,17 @@ function changeUpgSize(size) {
 
 function getHighestUnlockedRow() {
 	let highest = 0
-	for (i in ROW_LAYERS) {
-		if (Number(i) == i) {
-			for (j in ROW_LAYERS[i]) {
-				if (layerShown(j)) {
-					if (i > highest) {
-						highest = i
-					}
-				}
+	let letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+
+	  
+	for (i in letters.reverse()) {
+		const thisletter = letters[i]
+		if (player[thisletter] && letters.includes(thisletter)) {
+			if (player[thisletter].shown && player[thisletter].total.gte(1)) {
+				return thisletter
 			}
 		}
+		
 	}
 
 	return highest

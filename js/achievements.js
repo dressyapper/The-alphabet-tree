@@ -475,13 +475,6 @@ addLayer("Ach", {
             }
         },
         62: {
-            name: "When is buy max????",
-            done() {
-                return getBuyableAmount("B", 11).gt(25000)
-            },
-            tooltip: "Buy Bottom Layer Boost over 25000 times",
-        },
-        62: {
             name: "Your only 7.45834073120067e-155% of the way there!",
             done() {
                 return player.points.gte(new Decimal(2).pow(512))

@@ -14,6 +14,7 @@ addLayer("E", {
             c: new Decimal(0),
             d: new Decimal(0),
         },
+        autoenwhenperp: false,
     }},
     autoUpgrade() {
         return hasUpgrade("&", 15) && !inChallenge("G", 21)
@@ -90,6 +91,7 @@ addLayer("E", {
         req = req.times(player.G.generators.e.effect(player.G.generators.e.level).max(1))
         req = req.pow(buyableEffect("H", 12))
         if (hasUpgrade("I", 11)) req = req.times(2)
+        if (hasUpgrade("I", 13)) req = req.times(upgradeEffect("I", 13))
 
         return req
     },
@@ -439,6 +441,7 @@ addLayer("E", {
 
     autoenergize() {
         if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11)) {
+            if ((hasUpgrade("E", 21) && player.E.autoenwhenperp) || !player.E.autoenwhenperp)
             tmp.E.clickables[10].onClick()
             tmp.E.clickables[11].onClick()
             tmp.E.clickables[12].onClick()
@@ -537,8 +540,11 @@ addLayer("E", {
                 else if (e.eq(500)) {
                     player.E.input = new Decimal(1000)
                 }
-                else if (e.eq(1000)) {
+                else if (e.eq(1000) && hasUpgrade("$", 21)) {
                     player.E.input = "max"
+                }
+                else {
+                    player.E.input = new Decimal(1)
                 }
 
                 
@@ -665,6 +671,17 @@ addLayer("E", {
                 return "You have "+player.E.energizer.d+" energy in D <b> which is giving a "+format(layerE.earnformula.d(player.E.energizer.d))+"x to D"
             },
         },
+        9991: {
+            title: "Autoenergize only when Perpetual Energy is bought?",
+            canClick() {return true},
+            unlocked() {return hasUpgrade("$", 21)},
+            onClick() {
+                player.E.autoenwhenperp = !player.E.autoenwhenperp
+            },
+            display() {
+                return player.E.autoenwhenperp ? "Enabled" : "Disabled"
+            },
+        },
     },
     bars: {
         lp: {
@@ -776,6 +793,7 @@ addLayer("E", {
                 "main-display",
                 "prestige-button",
                 "blank",
+                ["clickable", [9991]],
                 ["clickable", [10003]],
                 ["clickable", [10001]],
                 "blank",

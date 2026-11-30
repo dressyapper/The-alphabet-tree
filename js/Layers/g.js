@@ -393,6 +393,16 @@ addLayer("G", {
             base.f = base.f.times(2)
         }
 
+        if (hasUpgrade("I", 13)) {
+            base.a = base.a.times(upgradeEffect("I", 13))
+            base["&"] = base["&"].times(upgradeEffect("I", 13))
+            base.b = base.b.times(upgradeEffect("I", 13))
+            base.c = base.c.times(upgradeEffect("I", 13))
+            base.d = base.d.times(upgradeEffect("I", 13))
+            base.e = base.e.times(upgradeEffect("I", 13))
+            base.f = base.f.times(upgradeEffect("I", 13))
+        }
+
         
 
         for (i in player.G.generators) {
@@ -1094,7 +1104,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(15)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1134,7 +1144,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1174,7 +1184,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1214,7 +1224,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1254,7 +1264,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1294,7 +1304,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1334,7 +1344,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
@@ -1374,7 +1384,7 @@ addLayer("G", {
                 return ""
             },
             purchaseLimit() {
-                let limit = new Decimal(10)
+                let limit = new Decimal(1)
 
                 return limit.floor()
             },
