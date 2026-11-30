@@ -441,12 +441,13 @@ addLayer("E", {
 
     autoenergize() {
         if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11)) {
-            if ((hasUpgrade("E", 21) && player.E.autoenwhenperp) || !player.E.autoenwhenperp)
-            tmp.E.clickables[10].onClick()
-            tmp.E.clickables[11].onClick()
-            tmp.E.clickables[12].onClick()
-            tmp.E.clickables[13].onClick()
-            tmp.E.clickables[14].onClick()
+            if ((hasUpgrade("E", 21) && player.E.autoenwhenperp) || !player.E.autoenwhenperp) {
+                tmp.E.clickables[10].onClick()
+                tmp.E.clickables[11].onClick()
+                tmp.E.clickables[12].onClick()
+                tmp.E.clickables[13].onClick()
+                tmp.E.clickables[14].onClick()
+            }
         }
     },
     

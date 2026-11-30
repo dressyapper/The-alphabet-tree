@@ -224,33 +224,6 @@ addLayer("G", {
     }},
     color: "rgb(127, 0, 255)",
     milestonePopups: true,
-    generator() {
-        if (!player.paused && player.G.total.gt(0)) {
-            for (genname in player.G.generators) {
-                let gen = player.G.generators[genname]
-                if (!gen || !gen.req || !gen.base) {
-                    return
-                }
-                else if (gen.req.eq(Infinity) || gen.req.eq(0) || gen.base.eq(0)) {
-                    return
-                }
-                else {
-                    if (gen.unlocked()) {
-                        if (!gen.level) {
-                            gen.level = new Decimal(0)
-                        }
-                        gen.req = layerG.startgen[genname].req
-                        gen.level = gen.power.div(gen.req).floor()
-                        gen.power = gen.power.add(gen.base.div(20).div(new Decimal(gen.level).max(1).pow(0.9).div(new Decimal(challengeCompletions("G",player.G.genbuyableid[genname])).add(1).pow(3)).pow(new Decimal(1).div(gen.amt.add(1)))).max(1.01).log(new Decimal(gen.level).sub(3000).div(100).add(1).max(1.01)).times(player.gameSpeed || 1))
-                    }
-                    else {
-                        gen.power = new Decimal(0)
-                        gen.level = new Decimal(0)
-                    }
-                }
-            }
-        }
-    },
     update(diff) {
         if (inChallenge("G", 11)) {
             if (challengeCompletions("G", 11) == 0) {
@@ -407,6 +380,34 @@ addLayer("G", {
 
         for (i in player.G.generators) {
             player.G.generators[i].base = base[i]
+        }
+
+
+
+        if (!player.paused && player.G.total.gt(0)) {
+            for (genname in player.G.generators) {
+                let gen = player.G.generators[genname]
+                if (!gen || !gen.req || !gen.base) {
+                    return
+                }
+                else if (gen.req.eq(Infinity) || gen.req.eq(0) || gen.base.eq(0)) {
+                    return
+                }
+                else {
+                    if (gen.unlocked()) {
+                        if (!gen.level) {
+                            gen.level = new Decimal(0)
+                        }
+                        gen.req = layerG.startgen[genname].req
+                        gen.level = gen.power.div(gen.req).floor()
+                        gen.power = gen.power.add(gen.base.div(20).div(new Decimal(gen.level).max(1).pow(0.9).div(new Decimal(challengeCompletions("G",player.G.genbuyableid[genname])).add(1).pow(3)).pow(new Decimal(1).div(gen.amt.add(1)))).max(1.01).log(new Decimal(gen.level).sub(3000).div(100).add(1).max(1.01)).times(diff).times(20))
+                    }
+                    else {
+                        gen.power = new Decimal(0)
+                        gen.level = new Decimal(0)
+                    }
+                }
+            }
         }
     },
     onPrestige() {
