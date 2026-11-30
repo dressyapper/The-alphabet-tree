@@ -61,8 +61,10 @@ addLayer("F", {
                     }
                 }
                 else {
-                    player.F.product = p
                 }
+            }
+            else {
+                player.F.product = p
             }
         }
 
