@@ -154,7 +154,7 @@ function getPointGen() {
 	if (hasUpgrade("H", 11)) gain = gain.pow(1.2)
 	gain = gain.pow(buyableEffect("H", 11))
 	if (hasUpgrade("I", 11)) gain = gain.times(2)
-	gain = gain.pow(player["%"].effect.lp || 1)
+	gain = gain.pow(player["%"] ? player["%"].effect.lp : 1)
 	if (hasUpgrade("I", 12)) gain = gain.times(upgradeEffect("I", 12))
 	
 
