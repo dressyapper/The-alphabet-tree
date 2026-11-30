@@ -699,7 +699,7 @@ addLayer("F", {
         62: {
             title: "Supercharger",
             description: 'Energy boosts product gain even more along with energy charge dividing rate',
-            cost: new Decimal(7e22),
+            cost: new Decimal(7e21),
             effect() {
                 return player.E.points.pow(0.1).add(1)
             },
