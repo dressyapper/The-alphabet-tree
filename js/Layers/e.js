@@ -212,7 +212,7 @@ addLayer("E", {
     doReset(reset) {
         if (layers[reset].row <= this.row) return 
 
-        let keep = ["input", "energizer"]
+        let keep = ["input", "energizer", "autoenwhenperp"]
 
 
         layerDataReset(this.layer, keep)
@@ -440,7 +440,7 @@ addLayer("E", {
     },
 
     autoenergize() {
-        if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11)) {
+        if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11) && player.E.points.gte(500)) {
             if ((hasUpgrade("E", 21) && player.E.autoenwhenperp) || !player.E.autoenwhenperp) {
                 tmp.E.clickables[10].onClick()
                 tmp.E.clickables[11].onClick()
