@@ -21,7 +21,7 @@ addLayer("H", {
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     branches: ["G", "H"],
     exponent() {
-        let exp = new Decimal(1.1)
+        let exp = new Decimal(0.35)
         return exp
     }, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
