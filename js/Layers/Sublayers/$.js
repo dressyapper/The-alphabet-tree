@@ -5,9 +5,17 @@ addLayer("$", {
     startData() { return {
         unlocked: true,
         shown: false,
+        infinitied: false,
         
 		points: new Decimal(0),
     }},
+    doReset(reset) {
+        if (layers[reset].row <= this.row) return 
+
+        let keep = ["infinitied", "points", "milestones"]
+
+
+    },
     color: "rgb(64, 255, 0)",
     glowColor: "rgb(255, 0, 0)",
     requires() {return new Decimal(0).add(new Decimal(1e20).pow(player["$"].total.sub(1)))}, // Can be a function that takes requirement increases into account
@@ -106,6 +114,14 @@ addLayer("$", {
         
         
     },
+    milestones: {
+        1: {
+            requirementDescription: "First Infinity",
+            effectDescription() {return "Infinities give you $. starts at 0 and increases by +0.01 for every infinity all the way to 1<br>Currently: +"+format(player.I.infinities.div(100).min(1))},
+            unlocked() {return true},
+            done() {return player.I.infinities.gte(1)},
+        },
+    },
     clickables: {
         11: {
             title: "Respec",
@@ -147,7 +163,7 @@ addLayer("$", {
                 "blank",
             ],
     
-            unlocked() {return hasAchievement("Ach", 21)}
+            unlocked() {return player.I.shown}
         },
     },
 })

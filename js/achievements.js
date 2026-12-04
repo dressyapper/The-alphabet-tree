@@ -661,6 +661,48 @@ addLayer("Ach", {
                 return desc
             },
         },
+        82: {
+            name: "1.79e308 + 1.79e308 = 3.58e616",
+            done() {
+                return player.I.infinities.gte(4)
+            },
+            tooltip() {
+                let desc = "Get 4 Infinites"
+                if (hasAchievement(this.layer, this.id)) {
+                    let effectdesc = "Factory+ upgrades dont take away F"
+                    return desc+"<br>Reward: "+effectdesc
+                }
+                else {
+                    return desc
+                }
+            },
+            style() {
+                return {
+                    "border-color": "white",
+                    "border-width": "2px"
+                }
+            }
+        },
+        83: {
+            name: "Wow look at me i can do that",
+            done() {
+                return player.points.gte(1.79e308) && player.H.total.lte(0)
+            },
+            tooltip() {
+                let desc = "Get 1.79e308 points without resetting for H"
+                return desc
+            },
+        },
+        84: {
+            name: "Wow look at me i can do that II",
+            done() {
+                return player.points.gte(1.79e308) && player.G.total.lte(0)
+            },
+            tooltip() {
+                let desc = "Get 1.79e308 points without resetting for G"
+                return desc
+            },
+        },
         
     },
     pointeff() {

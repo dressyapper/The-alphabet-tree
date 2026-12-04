@@ -32,9 +32,19 @@ addLayer("D", {
         if (inChallenge("G", 21) && player.E.energizer.d.gte(1)) mult = mult.times(layerE.earnformula.d(player.E.energizer.d))
         if (hasUpgrade("H", 15)) mult = mult.pow(1.04)
         mult = mult.pow(buyableEffect("H", 12))
-        if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 11)) mult = mult.times(10)
         if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
+        if (hasUpgrade("I", 23)) mult = mult.times(1e15)
         return mult
+    },
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
     },
     directMult() {
         mult = new Decimal(1)
@@ -66,6 +76,7 @@ addLayer("D", {
         if (hasUpgrade("D", 15) && player.D.mode == "Dawn" && !player.offTime) {pg = new Decimal(0.5)}
         if (hasUpgrade("D", 15) && player.D.mode == "Dusk" && player.offTime) {pg = new Decimal(0.75)}
         if (hasUpgrade("E", 22)) pg = pg.add(0.25)
+        if (hasUpgrade("I", 14)) pg = pg.add(0.1)
         return pg
     },
     autoUpgrade() {

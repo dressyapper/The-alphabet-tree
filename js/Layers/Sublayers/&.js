@@ -64,9 +64,9 @@ addLayer("&", {
         }
     },
 
-    generate() {
+    update(diff) {
         if (hasUpgrade("$", 16)) {
-            addPoints("&", tmp.A.ampersandformula.times(0.001))
+            addPoints("&", tmp.A.ampersandformula.times(0.001).times(diff))
         }
     },
     infoboxes: {
@@ -176,12 +176,7 @@ addLayer("&", {
                     return "+"+format(upgradeEffect(this.layer, this.id))+""
                 }
             },
-
-
-            currencyLayer: "F",
-            currencyInternalName: "product",
-            currencyDisplayName() {return player.F.productname},
-            unlocked() {return player.H.total.gte(100)},
+            unlocked() {return player.H.total.gte(100) || hasUpgrade("H", 82) || player.I.infinities.gte(1)},
         },
         83: {
             title: "AutoEnergyFactory",

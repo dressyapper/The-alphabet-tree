@@ -74,6 +74,9 @@ function buyableEffect(layer, id) {
 }
 
 function clickableEffect(layer, id) {
+	if (!tmp[layer].clickables[id]) {
+		return null
+	}
 	return (tmp[layer].clickables[id].effect)
 }
 

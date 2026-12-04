@@ -26,7 +26,7 @@ addLayer("F", {
 
     }},
     autoUpgrade() {
-        return hasUpgrade("&", 16) && player.F.total.gte(1) && player.F.resetTime > 0.5
+        return hasUpgrade("&", 16) && player.F.total.gte(1) && player.F.resetTime > 0.1
     },
     color: "rgb(0, 0, 255)",
     milestonePopups: true,
@@ -40,7 +40,6 @@ addLayer("F", {
             if (hasUpgrade("F", 31)) {
                 if ((player.E.points.gt(1) || hasUpgrade("F", 53))) {
                     if (!hasUpgrade("F", 53)) {
-                        console.log(p.toString())
                         player.F.product = p
 
                         let e = (player.E.points.pow(0.1).div(100).add(1))
@@ -125,6 +124,15 @@ addLayer("F", {
 
         player.F.maxCompanies = c
     },
+    reachedinf() {
+        if (player[this.layer].product.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].product = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
+    },
     productgeneration() {
         let gen = new Decimal(0)
 
@@ -153,8 +161,10 @@ addLayer("F", {
         gen = gen.times(player.F.fakefactories.max(1))
         gen = gen.pow(buyableEffect("H", 12))
         if (hasMilestone("H", 2)) {gen = gen.times(100)}
-        if (hasUpgrade("I", 11)) {gen = gen.times(2)}
+        if (hasUpgrade("I", 11)) {gen = gen.times(10)}
         if (hasUpgrade("I", 13)) {gen = gen.times(upgradeEffect("I", 13))}
+        if (hasUpgrade("I", 14)) {gen = gen.times(25)}
+        if (hasUpgrade("I", 23)) {gen = gen.times(1e15)}
         player.F.generation = gen
     },
     gainMult() { // Calculate the exponent on main currency from bonuses
@@ -300,6 +310,9 @@ addLayer("F", {
             player[this.layer].shown = true
         }
         return player[this.layer].shown
+    },
+    tooltip() {
+        return player.F.points+" F<br>"+format(player.F.product)+" "+player.F.productname
     },
     upgrades: {
         11: {
@@ -648,19 +661,62 @@ addLayer("F", {
             title: "Worldwide",
             description: "^1.2 Product gain",
             cost: new Decimal(1),
-            unlocked() {return hasAchievement("Ach", 66)}
+            unlocked() {return hasAchievement("Ach", 66)},
+            canAfford() {
+                if (player.F.points.gte(this.cost)) {
+                    return true
+                }else {
+                    return false
+                }
+            },
+            pay() {
+                if (!hasAchievement("Ach", 82)) {
+                    player.F.points = player.F.points.sub(this.cost)
+                }
+                
+            }
+
         },
         52: {
             title: "Fold Ten",
             description: "10x A-E and product gain",
             cost: new Decimal(2),
-            unlocked() {return hasAchievement("Ach", 66)}
+            unlocked() {return hasAchievement("Ach", 66)},
+            canAfford() {
+                if (player.F.points.gte(this.cost)) {
+                    return true
+                }
+                else {
+                    return false
+                }
+            },
+            pay() {
+                if (!hasAchievement("Ach", 82)) {
+                    player.F.points = player.F.points.sub(this.cost)
+                }
+            }
         },
         53: {
             title: "Perpetual robots",
             description: 'Robots make their own energy and no longer take energy',
             cost: new Decimal(1),
-            unlocked() {return hasAchievement("Ach", 66)}
+            unlocked() {return hasAchievement("Ach", 66)},
+            canAfford() {
+                if (player.F.points.gte(this.cost)) {
+                    return true
+                }
+                else {
+                    return false
+                }
+            },
+            pay() {
+                if (!hasAchievement("Ach", 82)) {
+                    player.F.points = player.F.points.sub(this.cost)
+                }
+                else {
+                    return false
+                }
+            }
         },
         54: {
             title: "Factory after Factory after",
@@ -677,7 +733,20 @@ addLayer("F", {
                     return format(upgradeEffect(this.layer, this.id))+"x"
                 }
             },
-            unlocked() {return hasUpgrade("F", 51) && hasUpgrade("F", 52) && hasUpgrade("F", 53) && hasUpgrade("F", 66) || hasUpgrade("F", 54) || hasUpgrade("&", 82)}
+            unlocked() {return hasUpgrade("F", 51) && hasUpgrade("F", 52) && hasUpgrade("F", 53) && hasUpgrade("F", 66) || hasUpgrade("F", 54) || hasUpgrade("&", 82)},
+            canAfford() {
+                if (player.F.points.gte(this.cost)) {
+                    return true
+                }
+                else {
+                    return false
+                }
+            },
+            pay() {
+                if (!hasAchievement("Ach", 82)) {
+                    player.F.points = player.F.points.sub(this.cost)
+                }
+            }
         },
 
 

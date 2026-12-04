@@ -357,13 +357,13 @@ addLayer("G", {
         base.f = base.f.pow(buyableEffect("H", 12))
 
         if (hasUpgrade("I", 11)) {
-            base.a = base.a.times(2)
-            base["&"] = base["&"].times(2)
-            base.b = base.b.times(2)
-            base.c = base.c.times(2)
-            base.d = base.d.times(2)
-            base.e = base.e.times(2)
-            base.f = base.f.times(2)
+            base.a = base.a.times(10)
+            base["&"] = base["&"].times(10)
+            base.b = base.b.times(10)
+            base.c = base.c.times(10)
+            base.d = base.d.times(10)
+            base.e = base.e.times(10)
+            base.f = base.f.times(10)
         }
 
         if (hasUpgrade("I", 13)) {
@@ -374,6 +374,16 @@ addLayer("G", {
             base.d = base.d.times(upgradeEffect("I", 13))
             base.e = base.e.times(upgradeEffect("I", 13))
             base.f = base.f.times(upgradeEffect("I", 13))
+        }
+
+        if (hasUpgrade("I", 23)) {
+            base.a = base.a.times(1e15)
+            base["&"] = base["&"].times(1e15)
+            base.b = base.b.times(1e15)
+            base.c = base.c.times(1e15)
+            base.d = base.d.times(1e15)
+            base.e = base.e.times(1e15)
+            base.f = base.f.times(1e15)
         }
 
         
@@ -419,6 +429,12 @@ addLayer("G", {
 
         return req
     },
+    tooltip() {
+        let x =  player.G.points+" G"
+        if ( challengeCompletions("G", 11) >= 3) x += "<br>"+format(player.G.gps)+" GPS"
+
+        return x
+    },
 
     resource: "G", // Name of prestige currency
     baseResource: "F", // Name of resource prestige is based on
@@ -426,7 +442,7 @@ addLayer("G", {
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     branches: ["F", "G"],
     exponent() {
-        let exp = new Decimal(0.5)
+        let exp = new Decimal(1)
 
         return exp
     }, // Prestige currency exponent
@@ -1640,7 +1656,7 @@ addLayer("G", {
 
                     if (challengeCompletions(this.layer, this.id) == 4)
             {
-                                x = "All C challenges at once but the B layer effect is 1.2^effect (capped at 1e1000)"
+                                x = "All C challenges at once but the B layer effect is 1.2^effect (capped at 1e500)"
                             }
                     return x+"<br>"+challengeCompletions("G",this.id)+"/"+this.completionLimit
                 }

@@ -14,6 +14,15 @@ addLayer("C", {
         if (hasUpgrade("D", 22) && player.D.mode == "Dusk") req = req.div(upgradeEffect("D", 22))
         if (hasUpgrade("D", 22) && player.D.mode == "Day") req = req.div(10)
         return req
+    },
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
     }, // Can be a function that takes requirement increases into account
     resource: "C", // Name of prestige currency
     baseResource: "B", // Name of resource prestige is based on
@@ -40,8 +49,9 @@ addLayer("C", {
         if (inChallenge("G", 21) && player.E.energizer.c.gte(1)) mult = mult.times(layerE.earnformula.c(player.E.energizer.c))
         if (hasUpgrade("H", 13)) mult = mult.pow(1.06)
         mult = mult.pow(buyableEffect("H", 12))
-        if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 11)) mult = mult.times(10)
         if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
+        if (hasUpgrade("I", 23)) mult = mult.times(1e15)
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -51,12 +61,13 @@ addLayer("C", {
         return hasUpgrade("&", 13) && !(inChallenge("C", 14) || inChallenge("G", 15))
     },
     passiveGeneration() {
-        let p = new Decimal(0)
+        let pg = new Decimal(0)
 
-        if (hasUpgrade("D", 24)) p = new Decimal(0.25)
-        if (hasUpgrade("E", 22)) p = new Decimal(0.5)
-        if (hasUpgrade("F", 26)) p = p.add(upgradeEffect("F", 26))
-        return p
+        if (hasUpgrade("D", 24)) pg = new Decimal(0.25)
+        if (hasUpgrade("E", 22)) pg = new Decimal(0.5)
+        if (hasUpgrade("F", 26)) pg = pg.add(upgradeEffect("F", 26))
+        if (hasUpgrade("I", 14)) pg = pg.add(0.1)
+        return pg
     },
     /*effectDescription() {
         return ""
@@ -294,7 +305,7 @@ addLayer("C", {
                 return player.B.points.gte(1e6)
             },
             unlocked() { 
-                return (hasUpgrade("C", 11)) 
+                return (hasUpgrade("C", 11) || inChallenge("G", 15)) 
             },
             rewardEffect() {
                 return new Decimal(2)

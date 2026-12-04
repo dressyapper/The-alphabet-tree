@@ -7,6 +7,15 @@ addLayer("A", {
 		points: new Decimal(0),
         shown: true,
     }},
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
+    },
     color: "rgb(255, 0, 0)",
     milestonePopups: true,
     requires() {
@@ -34,9 +43,14 @@ addLayer("A", {
         if (hasUpgrade("E", 22)) {d = d.div(1e50)}
         if (hasUpgrade("E", 33)) {d = d.div(1e95)}
         d = d.div(player.G.generators['&'].effect(player.G.generators["&"].level))
+        if (hasUpgrade("I", 15)) {d = d.div(1e180)}
+        d = d.div(player["%"] ? new Decimal(player["%"].effect["&"]).add(1) : 1)
+
+
         if (player.points.gte(1.79e308) && !player.brokeninf) {
-            player["&"].points = new Decimal(0)
-            return new Decimal(0)}
+            //player["&"].points = new Decimal(0)
+            //return new Decimal(0)
+        }
         try {
             return x.div(d).add(new Decimal(hasAchievement("Ach", 33)+0))
         }
@@ -95,10 +109,15 @@ addLayer("A", {
         if (inChallenge("G", 21) && player.E.energizer.a.gte(1)) mult = mult.times(layerE.earnformula.a(player.E.energizer.a))
         if (hasUpgrade("H", 12)) mult = mult.pow(1.1)
         mult = mult.pow(buyableEffect("H", 12))
-        if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 11)) mult = mult.times(10)
         if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
+        if (hasUpgrade("I", 23)) mult = mult.times(1e15)
 
-        
+
+
+        if (player[this.layer].reachInf) {
+            mult = new Decimal(0)
+        }
         return mult
     },
     onPrestige(gain) {
@@ -151,6 +170,7 @@ addLayer("A", {
         if (hasChallenge("C", 14)) pg = new Decimal(0.5)
         if (hasChallenge("E", 22)) pg = new Decimal(1.5)
         if (hasUpgrade("F", 24)) pg = pg.add(upgradeEffect("F", 24))
+        if (hasUpgrade("I", 14)) pg = pg.add(0.1)
 
 
         if (!cangenerate()) {
@@ -198,6 +218,7 @@ addLayer("A", {
             effectCap() {
                 let cap = new Decimal(10)
                 if (inChallenge("G", 13)) cap = cap.pow(2)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
                 return cap
             },
             effect() {
@@ -227,6 +248,7 @@ addLayer("A", {
             effectCap() {
                 let cap = new Decimal(100)
                 if (inChallenge("G", 13)) cap = cap.pow(2)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
 
 
                 return cap
@@ -265,6 +287,7 @@ addLayer("A", {
                 let cap = new Decimal(10)
 
                 if (inChallenge("G", 13)) cap = cap.pow(2)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
 
 
                 return cap
@@ -332,6 +355,8 @@ addLayer("A", {
             effectCap() {
                 let cap = new Decimal(10)
 
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
+
 
                 return cap
             },
@@ -361,6 +386,7 @@ addLayer("A", {
             unlocked() {return hasUpgrade("A", 31)},
             effectCap() {
                 let cap = new Decimal(1e15)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
 
 
                 return cap
@@ -435,6 +461,7 @@ addLayer("A", {
             unlocked() {return hasUpgrade("A", 41)},
             effectCap() {
                 let cap = new Decimal(15)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
 
 
                 return cap
@@ -465,6 +492,7 @@ addLayer("A", {
             unlocked() {return hasUpgrade("A", 42)},
             effectCap() {
                 let cap = new Decimal(1000)
+                cap = cap.times(player["%"] ? new Decimal(player["%"].effect.a).add(1) : 1)
 
 
                 return cap
@@ -516,17 +544,11 @@ addLayer("A", {
             title: "Long time no see",
             description: "1e5x LP",
             cost: new Decimal(1e132),
-            unlocked() {return hasUpgrade("A", 46)},
-        },
-        52: {
-            title: "Long time no see",
-            description: "1e5x LP",
-            cost: new Decimal(1e132),
             unlocked() {return hasUpgrade("E", 34)},
         },
         53: {
             title: "Self synergand",
-            description: "Boost a based on &",
+            description: "Boost A based on &",
             cost: new Decimal(1e135),
             unlocked() {return hasUpgrade("A", 52)},
             effectCap() {

@@ -16,7 +16,8 @@ addLayer("I", {
     },
     autoUpgrade() {
         return false
-    }, // Can be a function that takes requirement increases into account
+    }, 
+    // Can be a function that takes requirement increases into account
     resource: "I", // Name of prestige currency
     baseResource: "LP", // Name of resource prestige is based on
     baseAmount() {return player.points}, // Get the current amount of baseResource
@@ -29,6 +30,15 @@ addLayer("I", {
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         return mult
+    },
+    infinitygain() {
+        let i = new Decimal(1)
+
+        i = i.times(buyableEffect("I", 11))
+
+
+
+        player.I.infgain = i
     },
     onPrestige(gain) {
         if (hasUpgrade("$", 12)) {
@@ -54,9 +64,17 @@ addLayer("I", {
         }
 
         player["&"].points = new Decimal(0)
+        setBuyableAmount("B", 11, new Decimal(0))
+        setBuyableAmount("B", 12, new Decimal(0))
+
+
+        if (hasMilestone("$", 1)) {
+            addPoints("$", player.I.infinities.div(100).min(1))
+        }
 
 
         player.I.infinities = player.I.infinities.add(player.I.infgain)
+
     },
     doReset(reset) {
         if (layers[reset].row <= this.row) return 
@@ -64,7 +82,6 @@ addLayer("I", {
         let keep = [""]
 
         layerDataReset(this.layer, keep)
-
 
     },
     prestigeButtonText() {
@@ -107,11 +124,11 @@ addLayer("I", {
     layerShown(){if (player.points.gte(1.79e308)) {
         player[this.layer].shown = true
     }
-    return false},
+    return player[this.layer].shown},
     infoboxes: {
         start: {
             title: "Infinity",
-            body: "Welcome to the Alphabet tree! This is going to be pretty long so good luck!<br>LP = Lexiconal Points",
+            body: "Infinity resets everything below it, even getting rid of the $ upgrades for & and resetting it",
         },
     },  
     effect() {
@@ -126,7 +143,7 @@ addLayer("I", {
     upgrades: {
         11: {
             title: "Interdimensional",
-            description: "2x LP-H gain",
+            description: "10x LP-H gain",
             cost: new Decimal(1),
             unlocked() {return true},
         },
@@ -152,10 +169,10 @@ addLayer("I", {
         },
         13: {
             title: "Synergy Point",
-            description() {return "Infinity Points boost A-H capped at "+format(this.effectCap())+" (for every "+format(this.capincrease())+" infinities, cap increased by 15x)"+(this.effect().gte(this.effectCap()) ? "(CAPPED)" : "")},
+            description() {return "Total Infinity Points boost A-H capped at "+format(this.effectCap())+" (for every "+format(this.capincrease())+" infinities, cap increased by 100x)"+(this.effect().gte(this.effectCap()) ? "(CAPPED)" : "")},
             cost: new Decimal(1),
             effect() {
-                let eff = new Decimal(1.05).pow(player.I.points)
+                let eff = new Decimal(1.05).pow(player.I.total.add(1))
 
 
                 
@@ -184,41 +201,79 @@ addLayer("I", {
             },
             unlocked() {return hasUpgrade("I", 12)},
         },
+        14: {
+            title: "Infinity Factory",
+            description: "25x Product AND +10% passive generation for A, B, C, D and H. B passive generation cap is raised to infinities",
+            cost: new Decimal(1),
+            unlocked() {return hasUpgrade("I", 13)},
+        },
+        15: {
+            title: "Amperfinity",
+            description: "x1e180 & gain",
+            cost: new Decimal(1),
+            unlocked() {return hasUpgrade("I", 14)},
+        },
+        16: {
+            title: "Infinite Relationship",
+            description() {return "LP-H boosts LP"},
+            cost: new Decimal(1),
+            effect() {
+                let eff = (player.points.add(1).times(player.A.total.add(1)).times(player.B.total.add(1)).times(player.C.total.add(1)).times(player.D.total.add(1)).times(player.E.total.add(1)).times(player.F.product.add(1)).times(player.G.gps.add(1)).times(player.H.points.add(1))).pow(0.05)
+                return eff
+            },
+            effectDisplay() {
+                return format(upgradeEffect(this.layer, this.id))+"x"
+            },
+            unlocked() {return hasUpgrade("I", 15)},
+        },
+        21: {
+            title: "InfBuyable",
+            description: "Unlock Infinity Buyables",
+            cost: new Decimal(0),
+            unlocked() {return hasUpgrade("I", 16)},
+        },
+        22: {
+            title: "Perpetual Infinity",
+            description() {return "Perpetual Energy is always shown and generate 10% of your energy if you have more than 1 G in total"},
+            cost: new Decimal(1),
+            unlocked() {return hasUpgrade("I", 21)},
+        },
+        23: {
+            title: "Static Infinity",
+            description() {return "1e15x LP-G"},
+            cost: new Decimal(1),
+            unlocked() {return hasUpgrade("I", 22)},
+        },
     },
     milestones: {
         1: {
-            requirementDescription: "15 Infinities",
+            requirementDescription: "100 Infinities",
             effectDescription: "Unlock %",
             unlocked() {return true},
-            done() {return player.I.infinities.gte(1e12)},
+            done() {return player.I.infinities.gte(100)},
         },
         2: {
-            requirementDescription: "30 Infinities",
+            requirementDescription: "2000 Infinities",
             effectDescription: "Unlock the Infinity tree",
             unlocked() {return true},
-            done() {return player.I.infinities.gte(1e12)},
+            done() {return player.I.points.gte(2000)},
         },
     },
     buyables: {
         11: {
-            title: "HydroFlux",
-            description: "LP boost",
-            purchaseLimit: function() {
-                let limit = new Decimal(10)
-
-                return limit.floor()
-            },
-            unlocked() {return hasMilestone("H", 1)},
+            title: "Infinity Infinities",
+            description: "2x Infinities",
+            unlocked() {return hasUpgrade("I", 21)},
             cost(x) {
-                return new Decimal(1.2).pow(x).times(100).pow(x.div(5).max(1))
-            },
-            display() {
-                if (this.purchaseLimit()) {
-                    return ""+this.description+"<br>Cost: " + format(this.cost()) + " H" + "<br>Bought: " + getBuyableAmount(this.layer, this.id) + "/"+this.purchaseLimit()+"<br>Effect: ^"+format(buyableEffect(this.layer, this.id))
+                if (x.eq(0)) {
+                    return new Decimal(0)
                 }
                 else {
-                    return ""+this.description+"<br>Cost: " + format(this.cost()) + " H" + "<br>Bought: " + getBuyableAmount(this.layer, this.id) + "<br>Effect: ^"+format(buyableEffect(this.layer, this.id))
+                    return new Decimal(1.5).pow(x)
                 }
+            },
+            display() {
+                return ""+this.description+"<br>Cost: " + format(this.cost()) + " Infinity Points " + "<br>Bought: " + getBuyableAmount(this.layer, this.id) + "<br>Effect: "+format(buyableEffect(this.layer, this.id))+"x"
             },
             canAfford() {
                 return player[this.layer].points.gte(this.cost())
@@ -229,7 +284,7 @@ addLayer("I", {
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
             },
             effect(x) {
-                let eff = new Decimal(1.1).pow(x.div(5))
+                let eff = new Decimal(2).pow(x)
 
                 return eff
             },
@@ -260,7 +315,16 @@ addLayer("I", {
                 "prestige-button",
                 "blank",
                 ["display-text", () => {
-                    return "You have "+player.I.infinities+" infinites"
+                    return "You have "+format(player.I.infinities)+" infinites"
+                }],
+                ["display-text", () => {
+                    if (player.I.infgain.eq(1)) {
+                        return "You gain "+format(player.I.infgain)+" infinity every reset"
+                    }
+                    else {
+                        return "You gain "+format(player.I.infgain)+" infinities every reset"
+                    }
+                    
                 }],
                 "blank",
                 ["upgrades",[1,2,3,4,5]],
@@ -279,7 +343,7 @@ addLayer("I", {
                 "blank",
             ],
     
-            unlocked() {return false}
+            unlocked() {return true}
         },
         "Buyables": {
             content: [
@@ -291,7 +355,7 @@ addLayer("I", {
                 "blank",
             ],
     
-            unlocked() {return false}
+            unlocked() {return hasUpgrade("I", 21)}
         },
     },
 })

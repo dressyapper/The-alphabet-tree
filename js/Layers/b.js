@@ -10,6 +10,15 @@ addLayer("B", {
     autoUpgrade() {
         return hasUpgrade("&", 12) && !(inChallenge("C", 14) || inChallenge("G", 15))
     },
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
+    },
     color: "rgb(255, 106, 0)",
     milestonePopups: true,
     requires() {
@@ -34,7 +43,9 @@ addLayer("B", {
         let keep = ["shown"]
 
         if (hasUpgrade("&", 73)) keep.push("buyables")
+        
 
+            
 
         layerDataReset(this.layer, keep)
     },
@@ -61,6 +72,7 @@ addLayer("B", {
         if (hasChallenge("C", 14)) pg = new Decimal(0.35)
         if (hasUpgrade("E", 22)) pg = new Decimal(0.75)
         if (hasUpgrade("F", 25)) pg = pg.add(upgradeEffect("F", 25))
+        if (hasUpgrade("I", 14)) pg = pg.add(0.1)
 
 
 
@@ -73,6 +85,7 @@ addLayer("B", {
         if (!cangenerate()) {
             pg = new Decimal(0)
         }
+
         return pg
     },
     gainMult() { // Calculate the multiplier for main currency from bonuses
@@ -103,8 +116,9 @@ addLayer("B", {
         if (inChallenge("G", 21) && player.E.energizer.b.gte(1)) mult = mult.times(layerE.earnformula.b(player.E.energizer.b))
         if (hasUpgrade("H", 13)) mult = mult.pow(1.08)
         mult = mult.pow(buyableEffect("H", 12))
-        if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 11)) mult = mult.times(10)
         if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
+        if (hasUpgrade("I", 23)) mult = mult.times(1e15)
         return mult
     },
     gainExp() { // Calculate the exponent on main currency from bonuses
@@ -124,7 +138,6 @@ addLayer("B", {
 
 
         if (inChallenge("G", 15)) {
-            console.log("15 cahlenge")
             if (challengeCompletions("G", 15) == 4) {
                 effect = new Decimal(1.2).pow(effect)
                 if (effect.gte("1e500")) {
@@ -282,6 +295,7 @@ addLayer("B", {
                 if (hasChallenge("C", 14)) {cap = cap.pow(10)}
                 if (hasUpgrade("E", 22)) {cap = cap.pow(25)}
                 if (hasUpgrade("F", 25)) {cap = cap.pow(player.F.product)}
+                if (hasUpgrade("I", 14)) {cap = cap.pow(player.I.infinities.add(1))}
                 return cap
             },
             effectDisplay() {
@@ -438,7 +452,7 @@ addLayer("B", {
             effect(x) {
                 let eff = x.add(1)
                 if (hasUpgrade("B", 25)) eff = eff.pow(2)
-
+                eff = eff.times(new Decimal(player["%"] ? new Decimal(player["%"].effect.b).add(1) : 1).pow(x.min(500)))
                 return eff
             },
         },
@@ -477,7 +491,7 @@ addLayer("B", {
             },
             effect(x) {
                 let eff = new Decimal(2).times(x.add(1))
-
+                eff = eff.times(new Decimal(player["%"] ? new Decimal(player["%"].effect.b).add(1) : 1).pow(x.min(500)))
                 return eff
             },
         },

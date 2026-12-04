@@ -90,8 +90,9 @@ addLayer("E", {
 
         req = req.times(player.G.generators.e.effect(player.G.generators.e.level).max(1))
         req = req.pow(buyableEffect("H", 12))
-        if (hasUpgrade("I", 11)) req = req.times(2)
+        if (hasUpgrade("I", 11)) req = req.times(10)
         if (hasUpgrade("I", 13)) req = req.times(upgradeEffect("I", 13))
+        if (hasUpgrade("I", 23)) req = req.times(1e15)
 
         return req
     },
@@ -120,6 +121,19 @@ addLayer("E", {
             return "Please wait..."
         }
     },
+    passiveGeneration() {
+        let pg = new Decimal(0)
+
+        
+        if (hasUpgrade("I", 22)) pg = pg.add(0.1)
+
+
+
+
+        if (inChallenge("G", 13)) return new Decimal(0)
+        return pg
+    
+    },
     generate() {
         let cap = new Decimal(10)
         if (tmp.E.resetGain instanceof Decimal && !player.paused && !layerF.isTrading("CreationPlaza") && !inChallenge("G", 21)) {
@@ -141,7 +155,6 @@ addLayer("E", {
             else {
                 cap = cap.add(getBuyableAmount("F",11).times(1.25))
             }
-
         
 
             if (hasUpgrade("E", 21)) {
@@ -217,6 +230,15 @@ addLayer("E", {
 
         layerDataReset(this.layer, keep)
     },
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
+    },
     upgrades: {
         11: {
             title: "Energy",
@@ -260,7 +282,7 @@ addLayer("E", {
                 return "Passively generate energy at a rate based on energy (capped at "+tmp.E.generate.times(100)+"%)"
             },
             cost: new Decimal(1),
-            unlocked() {return (hasUpgrade("E", 12) && hasUpgrade("E", 13) && hasUpgrade("E", 14) && hasUpgrade("E", 15) && hasUpgrade("E", 16)) || (player.E.upgrades.length > 2 && hasAchievement("Ach", 72))},
+            unlocked() {return (hasUpgrade("E", 12) && hasUpgrade("E", 13) && hasUpgrade("E", 14) && hasUpgrade("E", 15) && hasUpgrade("E", 16)) || (player.E.upgrades.length > 2 && hasAchievement("Ach", 72)) || hasUpgrade("I", 22)},
         },
         22: {
             title: "Energy powered automation",
@@ -430,7 +452,7 @@ addLayer("E", {
         },
         36: {
             title: "Energy",
-            description: "Use all your energy to do something...",
+            description: "Use your energy to do something...",
             cost() {
                 return new Decimal(0)
             },
@@ -440,7 +462,7 @@ addLayer("E", {
     },
 
     autoenergize() {
-        if (hasUpgrade("$", 21) && player.E.input == "auto" && hasUpgrade("E", 11) && player.E.points.gte(500)) {
+        if (hasUpgrade("$", 21) && player.E.input == "auto") {
             if ((hasUpgrade("E", 21) && player.E.autoenwhenperp) || !player.E.autoenwhenperp) {
                 tmp.E.clickables[10].onClick()
                 tmp.E.clickables[11].onClick()

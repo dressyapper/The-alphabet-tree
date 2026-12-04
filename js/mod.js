@@ -2,7 +2,7 @@ let modInfo = {
 	name: "The Lexicon Tree",
 	author: "me",
 	pointsName: "Lexiconal Points",
-	modFiles: ["Layers/a.js","Layers/b.js","Layers/c.js","Layers/d.js","Layers/e.js","Layers/f.js","Layers/g.js","Layers/h.js","Layers/i.js","Layers/j.js","Layers/k.js","Layers/l.js","Layers/m.js","Layers/n.js","Layers/o.js","Layers/p.js","Layers/q.js","Layers/r.js","Layers/s.js","Layers/t.js","Layers/u.js","Layers/v.js","Layers/w.js","Layers/x.js","Layers/y.js","Layers/z.js","achievements.js", "tree.js","dev.js","Layers/Sublayers/&.js", "Layers/Sublayers/$.js", "Layers/Sublayers/QM.js", "Layers/Sublayers/^.js","Layers/Sublayers/%.js","Layers/Sublayers/#.js", "egg.js","sachievements.js"],
+	modFiles: ["Layers/a.js","Layers/b.js","Layers/c.js","Layers/d.js","Layers/e.js","Layers/f.js","Layers/g.js","Layers/h.js","Layers/i.js","Layers/j.js","Layers/k.js","Layers/l.js","Layers/m.js","Layers/n.js","Layers/o.js","Layers/p.js","Layers/q.js","Layers/r.js","Layers/s.js","Layers/t.js","Layers/u.js","Layers/v.js","Layers/w.js","Layers/x.js","Layers/y.js","Layers/z.js","achievements.js", "tree.js","dev.js","Layers/Sublayers/&.js", "Layers/Sublayers/$.js", "Layers/Sublayers/QM.js", "Layers/Sublayers/^.js","Layers/Sublayers/%.js", "egg.js","sachievements.js"],
 
 	discordName: "",
 	discordLink: "",
@@ -153,9 +153,11 @@ function getPointGen() {
 	gain = gain.pow(layerEffect("H"))
 	if (hasUpgrade("H", 11)) gain = gain.pow(1.2)
 	gain = gain.pow(buyableEffect("H", 11))
-	if (hasUpgrade("I", 11)) gain = gain.times(2)
-	gain = gain.pow(player["%"] ? player["%"].effect.lp : 1)
+	if (hasUpgrade("I", 11)) gain = gain.times(10)
+	gain = gain.pow(player["%"] ? new Decimal(player["%"].effect.lp).add(1) : 1)
 	if (hasUpgrade("I", 12)) gain = gain.times(upgradeEffect("I", 12))
+	if (hasUpgrade("I", 16)) gain = gain.times(upgradeEffect("I", 16))
+	if (hasUpgrade("I", 23)) gain = gain.times(1e15)
 	
 
 
@@ -225,7 +227,16 @@ function getGameSpeed() {
 	
 	if (inChallenge("G", 16)) x = new Decimal(1).div(new Decimal(player.G.resetTime).add(1.01).log(2**challengeCompletions("G", 16)+2)).min(1).max(0.001)
 
-	return x
+
+
+
+	if (player.setSpeed == 1) {
+		return x
+	}
+	else {
+		return player.setSpeed
+	}
+
 }
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
@@ -235,7 +246,7 @@ function addedPlayerData() { return {
 	trueTimePlayed: 0,
 	switched: [],
 	brokeninf: false,
-
+	setSpeed: 1,
 	hidemilestones: {
 		a: false,
 		b: false,

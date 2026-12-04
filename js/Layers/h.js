@@ -18,15 +18,42 @@ addLayer("H", {
     resource: "H", // Name of prestige currency
     baseResource: "GPS", // Name of resource prestige is based on
     baseAmount() {return player.G.gps}, // Get the current amount of baseResource
-    type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
+    type: "custom", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     branches: ["G", "H"],
-    exponent() {
-        let exp = new Decimal(0.35)
-        return exp
+    getResetGain() {
+        let x = new Decimal(player.G.gps).div(1e55).pow(1.5)
+
+        if (x.gte(10000)) {
+        
+            x = new Decimal(10000).add((player.G.gps).div(1e55).pow(new Decimal(1)))
+        }
+
+        return x.floor()
+    },
+    getNextAt() {
+        let x = new Decimal(1e55)
+        return x
+    },
+    canReset() {
+        if (this.getResetGain().gte(1)) {
+            return true
+        }
+        else {
+            return false
+        }
+    },
+    reachedinf() {
+        if (player[this.layer].points.gte(new Decimal(2).pow(1024))) {
+            player[this.layer].points = new Decimal(new Decimal(2).pow(1024))
+            player[this.layer].reachInf = true
+        }
+        else {
+            player[this.layer].reachInf = false
+        }
     }, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
-        if (hasUpgrade("I", 11)) mult = mult.times(2)
+        if (hasUpgrade("I", 11)) mult = mult.times(10)
         if (hasUpgrade("I", 13)) mult = mult.times(upgradeEffect("I", 13))
             
         return mult
@@ -51,12 +78,18 @@ addLayer("H", {
         }
     },
     passiveGeneration() {
+        let pg = new Decimal(0)
         function cangenerate() {
             let cangen = false
 
 
             return cangen
         }
+
+        if (hasUpgrade("I", 14)) pg = pg.add(0.1)
+
+
+
 
 
         if (!cangenerate()) {
