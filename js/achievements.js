@@ -696,7 +696,7 @@ addLayer("Ach", {
         84: {
             name: "Wow look at me i can do that II",
             done() {
-                return player.points.gte(1.79e308) && player.G.total.lte(0)
+                return player.points.gte(1.79e308) && player.G.total.lte(0) && player.H.total.lte(0)
             },
             tooltip() {
                 let desc = "Get 1.79e308 points without resetting for G"
