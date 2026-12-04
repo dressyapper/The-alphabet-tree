@@ -125,7 +125,7 @@ addLayer("E", {
         let pg = new Decimal(0)
 
         
-        if (hasUpgrade("I", 22)) pg = pg.add(0.1)
+        if (hasUpgrade("I", 22) && player.points.gte(1e100)) pg = pg.add(0.1)
 
 
 

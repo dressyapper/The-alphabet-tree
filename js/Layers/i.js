@@ -234,7 +234,7 @@ addLayer("I", {
         },
         22: {
             title: "Perpetual Infinity",
-            description() {return "Perpetual Energy is always shown and generate 10% of your energy if you have more than 1 G in total"},
+            description() {return "Perpetual Energy is always shown and generate 10% of your energy if points are over 1e100"},
             cost: new Decimal(1),
             unlocked() {return hasUpgrade("I", 21)},
         },
