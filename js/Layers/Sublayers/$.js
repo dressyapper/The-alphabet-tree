@@ -117,7 +117,7 @@ addLayer("$", {
     milestones: {
         1: {
             requirementDescription: "First Infinity",
-            effectDescription() {return "Infinities give you $. starts at 0 and increases by +0.01 for every infinity all the way to 1<br>Currently: +"+format(player.I.infinities.div(100).min(1))},
+            effectDescription() {return "Infinitying give you $. starts at 0 and increases by +0.01 for every infinity you have all the way to 1<br>Currently: +"+format(player.I.infinities.div(100).min(1))},
             unlocked() {return true},
             done() {return player.I.infinities.gte(1)},
         },
