@@ -45,6 +45,7 @@ addLayer("A", {
         d = d.div(player.G.generators['&'].effect(player.G.generators["&"].level))
         if (hasUpgrade("I", 15)) {d = d.div(1e180)}
         d = d.div(player["%"] ? new Decimal(player["%"].effect["&"]).add(1) : 1)
+        if (hasUpgrade("I", 24)) {d = d.div(1e60)}
 
 
         if (player.points.gte(1.79e308) && !player.brokeninf) {
