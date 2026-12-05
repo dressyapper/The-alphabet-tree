@@ -244,6 +244,12 @@ addLayer("I", {
             cost: new Decimal(1),
             unlocked() {return hasUpgrade("I", 22)},
         },
+        24: {
+            title: "Cost Increase Infinity",
+            description() {return "1e60x &"},
+            cost: new Decimal(2),
+            unlocked() {return hasUpgrade("I", 22)},
+        },
     },
     milestones: {
         1: {
