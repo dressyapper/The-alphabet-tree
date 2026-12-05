@@ -127,7 +127,7 @@ addLayer("%", {
             requirement() {
                 return player.I.infinities.gte(100)
             },
-            canClick() {return player[this.layer].points.gt(0) || (this.requirement() && !player[this.layer].boostunlock[this.layerid])},
+            canClick() {return player[this.layer].points.gt(0) || (player.I.infinities.gte(this.requirement()) && !player[this.layer].boostunlock[this.layerid])},
             onClick() {
                 if (!player[this.layer].boostunlock[this.layerid]) {
                     if (this.requirement()) {
@@ -185,7 +185,7 @@ addLayer("%", {
             requirement() {
                 return player.I.infinities.gte(250)
             },
-            canClick() {return player[this.layer].points.gt(0) || (this.requirement() && !player[this.layer].boostunlock[this.layerid])},
+            canClick() {return player[this.layer].points.gt(0) || (player.I.infinities.gte(this.requirement()) && !player[this.layer].boostunlock[this.layerid])},
             onClick() {
                 if (!player[this.layer].boostunlock[this.layerid]) {
                     if (this.requirement()) {
@@ -240,7 +240,7 @@ addLayer("%", {
             requirement() {
                 return player.I.infinities.gte(500)
             },
-            canClick() {return player[this.layer].points.gt(0) || (this.requirement() && !player[this.layer].boostunlock[this.layerid])},
+            canClick() {return player[this.layer].points.gt(0) || (player.I.infinities.gte(this.requirement()) && !player[this.layer].boostunlock[this.layerid])},
             onClick() {
                 if (!player[this.layer].boostunlock[this.layerid]) {
                     if (this.requirement()) {
@@ -296,7 +296,7 @@ addLayer("%", {
             requirement() {
                 return player.I.infinities.gte(1000)
             },
-            canClick() {return player[this.layer].points.gt(0) || (this.requirement() && !player[this.layer].boostunlock[this.layerid])},
+            canClick() {return player[this.layer].points.gt(0) || (player.I.infinities.gte(this.requirement()) && !player[this.layer].boostunlock[this.layerid])},
             onClick() {
                 if (!player[this.layer].boostunlock[this.layerid]) {
                     if (this.requirement()) {
